@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boleria Doce Delícia — Peça seu bolo</title>
+<meta name="description" content="Boleria Doce Delícia — bolos, fofos e doces artesanais em Fortaleza. Monte seu pedido e envie pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --farinha: #FBF1DE;
+    --farinha-2: #F6E7C9;
+    --cereja: #C22A2A;
+    --cereja-dark: #9E1F1F;
+    --crosta: #E8A63B;
+    --cacau: #3E2618;
+    --cacau-soft: #6B4A34;
+    --manteiga: #FFD873;
+    --line: rgba(62,38,24,0.12);
+    --shadow: 0 12px 30px -14px rgba(62,38,24,0.35);
+    --radius: 20px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--farinha);
+    color:var(--cacau);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    line-height:1.05;
+    margin:0;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;}
+
+  .eyebrow{
+    font-family:'Work Sans',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    font-weight:700;
+    color:var(--cereja-dark);
+  }
+
+  /* ---------- Bundt-ring motif (signature element) ---------- */
+  .ring{
+    border-radius:50%;
+    background:
+      repeating-conic-gradient(from 0deg,
+        var(--crosta) 0deg 14deg,
+        #d99225 14deg 20deg);
+    position:relative;
+    box-shadow: inset 0 0 0 14% var(--farinha), var(--shadow);
+  }
+  .ring::after{
+    content:"";
+    position:absolute;
+    inset:38%;
+    border-radius:50%;
+    background:var(--farinha);
+    box-shadow: inset 0 6px 14px rgba(62,38,24,0.25);
+  }
+  .ring.spin{ animation: spin 34s linear infinite; }
+  @media (prefers-reduced-motion: reduce){ .ring.spin{ animation:none; } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .divider-ring{
+    width:34px;height:34px;
+    margin:0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky; top:0; z-index:40;
+    background:rgba(251,241,222,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    max-width:1180px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Baloo 2',sans-serif; font-weight:800;
+    font-size:1.25rem; color:var(--cereja);
+    letter-spacing:-.01em;
+  }
+  .logo .ring{ width:34px; height:34px; }
+  .logo small{
+    display:block; font-family:'Work Sans',sans-serif;
+    font-weight:600; font-size:.62rem; letter-spacing:.08em;
+    color:var(--cacau-soft); text-transform:uppercase;
+  }
+  .cart-btn{
+    background:var(--cereja); color:#fff; border:none;
+    padding:11px 18px; border-radius:999px; font-weight:700;
+    font-size:.92rem; display:flex; align-items:center; gap:8px;
+    box-shadow:var(--shadow);
+    transition:transform .15s ease;
+  }
+  .cart-btn:hover{ transform:translateY(-1px); }
+  .cart-count{
+    background:var(--manteiga); color:var(--cacau);
+    min-width:20px; height:20px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:.72rem; font-weight:800; padding:0 5px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    max-width:1180px; margin:0 auto;
+    padding:56px 20px 40px;
+    display:grid; grid-template-columns:1.1fr .9fr; gap:40px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.3rem, 4.4vw, 3.6rem);
+    color:var(--cereja);
+    margin-top:10px;
+  }
+  .hero h1 span{ color:var(--cacau); }
+  .hero p{
+    font-size:1.08rem; color:var(--cacau-soft);
+    max-width:46ch; margin-top:16px; line-height:1.55;
+  }
+  .hero-ctas{ display:flex; gap:12px; margin-top:26px; flex-wrap:wrap; }
+  .btn-primary{
+    background:var(--cereja); color:#fff; border:none;
+    padding:15px 26px; border-radius:999px; font-weight:700;
+    font-size:.98rem; box-shadow:var(--shadow);
+    transition:transform .15s ease;
+  }
+  .btn-primary:hover{ transform:translateY(-2px); }
+  .btn-ghost{
+    background:transparent; border:2px solid var(--cacau);
+    color:var(--cacau); padding:13px 24px; border-radius:999px;
+    font-weight:700; font-size:.98rem;
+  }
+  .hero-visual{
+    position:relative; display:flex; align-items:center; justify-content:center;
+    aspect-ratio:1/1;
+  }
+  .hero-visual .ring{ width:78%; height:78%; }
+  .hero-visual .ring.small{
+    position:absolute; width:32%; height:32%;
+    top:6%; right:2%;
+    background: repeating-conic-gradient(from 20deg, var(--cereja) 0deg 16deg, var(--cereja-dark) 16deg 24deg);
+  }
+  .hero-visual .ring.small::after{ inset:34%; }
+  .hero-badge{
+    position:absolute; bottom:2%; left:0%;
+    background:#fff; border-radius:16px; padding:12px 16px;
+    box-shadow:var(--shadow); max-width:190px;
+    font-size:.82rem; font-weight:600; color:var(--cacau-soft);
+    border:1px solid var(--line);
+  }
+  .hero-badge strong{ display:block; color:var(--cereja-dark); font-family:'Baloo 2'; font-size:1rem; }
+
+  .info-strip{
+    background:var(--cacau); color:var(--farinha);
+    padding:12px 20px; font-size:.86rem; font-weight:600;
+  }
+  .info-strip .wrap{
+    max-width:1180px; margin:0 auto;
+    display:flex; gap:24px; flex-wrap:wrap; justify-content:center;
+    text-align:center;
+  }
+  .info-strip .wrap span{ opacity:.92; }
+
+  /* ---------- Section shell ---------- */
+  section{ padding:64px 20px; }
+  .section-inner{ max-width:1180px; margin:0 auto; }
+  .section-head{ text-align:center; max-width:620px; margin:0 auto 8px; }
+  .section-head h2{ font-size:clamp(1.7rem,3vw,2.3rem); color:var(--cereja); margin-top:10px; }
+  .section-head p{ color:var(--cacau-soft); margin-top:10px; line-height:1.55; }
+
+  /* ---------- Category tabs ---------- */
+  .tabs{
+    display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+    margin:36px 0 34px;
+  }
+  .tab{
+    background:#fff; border:1px solid var(--line); color:var(--cacau-soft);
+    padding:10px 18px; border-radius:999px; font-weight:700; font-size:.86rem;
+    transition:all .15s ease;
+  }
+  .tab.active, .tab:hover{ background:var(--cereja); color:#fff; border-color:var(--cereja); }
+
+  .menu-group{ margin-bottom:48px; }
+  .menu-group-title{
+    display:flex; align-items:center; gap:14px;
+    margin-bottom:18px;
+  }
+  .menu-group-title .divider-ring{ margin:0; width:26px; height:26px; }
+  .menu-group-title h3{ font-size:1.3rem; color:var(--cacau); }
+  .menu-group-title .count{
+    color:var(--cacau-soft); font-size:.82rem; font-weight:600;
+  }
+
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:14px;
+  }
+  .item{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:16px 16px 14px; display:flex; flex-direction:column; gap:10px;
+    box-shadow:0 6px 18px -14px rgba(62,38,24,.4);
+  }
+  .item-name{ font-weight:700; font-size:1rem; color:var(--cacau); }
+  .item-tag{ font-size:.74rem; color:var(--cacau-soft); }
+  .stepper{
+    margin-top:auto; display:flex; align-items:center; justify-content:space-between;
+    background:var(--farinha-2); border-radius:12px; padding:6px 8px;
+  }
+  .stepper button{
+    width:30px; height:30px; border-radius:8px; border:none;
+    background:#fff; color:var(--cereja); font-weight:800; font-size:1.1rem;
+    box-shadow:0 2px 6px rgba(62,38,24,.15);
+  }
+  .stepper button:active{ transform:scale(.94); }
+  .stepper .qty{ font-weight:800; min-width:24px; text-align:center; }
+
+  /* ---------- Combo note ---------- */
+  .note-card{
+    background:#fff; border:1px dashed var(--cereja); border-radius:16px;
+    padding:18px 20px; display:flex; gap:14px; align-items:flex-start;
+    max-width:720px; margin:0 auto 40px;
+  }
+  .note-card .divider-ring{ margin:2px 0 0; flex-shrink:0; }
+  .note-card p{ margin:0; font-size:.92rem; color:var(--cacau-soft); line-height:1.55; }
+  .note-card strong{ color:var(--cereja-dark); }
+
+  /* ---------- About / Locations ---------- */
+  .about{ background:var(--farinha-2); }
+  .about-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start;
+  }
+  .about-copy p{ color:var(--cacau-soft); line-height:1.6; margin-top:14px; }
+  .hours{
+    margin-top:22px; background:#fff; border-radius:16px; padding:18px 20px;
+    border:1px solid var(--line);
+  }
+  .hours-row{ display:flex; justify-content:space-between; padding:6px 0; font-size:.92rem; }
+  .hours-row + .hours-row{ border-top:1px dashed var(--line); }
+  .locations{ display:flex; flex-direction:column; gap:14px; }
+  .location-card{
+    background:#fff; border-radius:16px; padding:18px 20px;
+    border:1px solid var(--line); display:flex; gap:14px; align-items:flex-start;
+  }
+  .pin{
+    width:36px; height:36px; border-radius:50%; background:var(--cereja);
+    color:#fff; flex-shrink:0; display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-family:'Baloo 2';
+  }
+  .location-card strong{ display:block; font-size:.95rem; }
+  .location-card span{ color:var(--cacau-soft); font-size:.86rem; }
+
+  /* ---------- Instagram CTA ---------- */
+  .insta-strip{
+    text-align:center; padding:56px 20px; background:var(--cereja); color:#fff;
+  }
+  .insta-strip h2{ font-size:1.6rem; }
+  .insta-strip p{ opacity:.9; margin-top:10px; max-width:480px; margin-left:auto; margin-right:auto; }
+  .insta-link{
+    display:inline-flex; align-items:center; gap:10px; margin-top:20px;
+    background:#fff; color:var(--cereja); font-weight:800; padding:12px 22px;
+    border-radius:999px;
+  }
+  .insta-link svg{ width:22px; height:22px; flex-shrink:0; }
+
+  footer{
+    background:var(--cacau); color:var(--farinha-2);
+    padding:36px 20px; text-align:center; font-size:.84rem;
+  }
+  footer .logo{ justify-content:center; color:var(--manteiga); margin-bottom:10px; }
+
+  /* ---------- Cart Drawer ---------- */
+  .overlay{
+    position:fixed; inset:0; background:rgba(62,38,24,.45);
+    opacity:0; pointer-events:none; transition:opacity .25s ease; z-index:50;
+  }
+  .overlay.open{ opacity:1; pointer-events:auto; }
+  .drawer{
+    position:fixed; right:0; top:0; bottom:0; width:min(420px,92vw);
+    background:var(--farinha); z-index:60; box-shadow:-16px 0 40px rgba(62,38,24,.25);
+    transform:translateX(100%); transition:transform .3s ease;
+    display:flex; flex-direction:column;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    padding:20px; border-bottom:1px solid var(--line);
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .drawer-head h3{ font-size:1.2rem; color:var(--cereja); }
+  .close-btn{
+    background:#fff; border:1px solid var(--line); width:34px; height:34px;
+    border-radius:50%; font-size:1rem; font-weight:800; color:var(--cacau);
+  }
+  .drawer-body{ padding:16px 20px; overflow-y:auto; flex:1; }
+  .empty-cart{ text-align:center; color:var(--cacau-soft); padding:40px 10px; }
+  .cart-line{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 0; border-bottom:1px dashed var(--line); gap:10px;
+  }
+  .cart-line .name{ font-weight:700; font-size:.92rem; }
+  .cart-line .stepper{ padding:4px 6px; }
+  .cart-line .stepper button{ width:24px; height:24px; font-size:.95rem; }
+  .cart-line .remove{
+    background:none; border:none; color:var(--cereja-dark); font-size:.78rem;
+    font-weight:700; text-decoration:underline; margin-top:4px;
+  }
+  .drawer-foot{
+    padding:18px 20px 22px; border-top:1px solid var(--line);
+  }
+  .drawer-foot textarea{
+    width:100%; border:1px solid var(--line); border-radius:12px;
+    padding:10px 12px; font-family:inherit; font-size:.86rem; resize:vertical;
+    min-height:56px; margin-bottom:12px;
+  }
+  .send-btn{
+    width:100%; background:#25D366; color:#fff; border:none;
+    padding:15px; border-radius:14px; font-weight:800; font-size:.98rem;
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .send-btn:disabled{ opacity:.5; }
+  .drawer-foot .hint{ font-size:.74rem; color:var(--cacau-soft); margin-top:10px; text-align:center; }
+
+  .toast{
+    position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(120%);
+    background:var(--cacau); color:#fff; padding:12px 22px; border-radius:999px;
+    font-size:.86rem; font-weight:600; z-index:70; transition:transform .3s ease;
+    box-shadow:var(--shadow);
+  }
+  .toast.show{ transform:translateX(-50%) translateY(0); }
+
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr; }
+    .hero-visual{ order:-1; max-width:340px; margin:0 auto; }
+    .about-grid{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+      <div class="ring spin"></div>
+      <div>
+        Doce Delícia
+        <small>me chame de fofo</small>
+      </div>
+    </div>
+    <button class="cart-btn" id="openCart" aria-label="Abrir sacola">
+      🧺 Sacola <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="info-strip">
+  <div class="wrap">
+    <span>📍 3 unidades em Fortaleza</span>
+    <span>⏰ Seg a Sex 07:30–18:00 · Sáb 07:00–17:00</span>
+    <span>🚫 Somente retirada, sem entrega</span>
+  </div>
+</div>
+
+<section class="hero">
+  <div>
+    <p class="eyebrow">Boleria artesanal</p>
+    <h1>Bolo fresquinho,<br><span>feito todo dia.</span></h1>
+    <p>Mais de 25 sabores de bolo, fofos e docinhos feitos na hora, todos os dias, nas nossas boletarias em Fortaleza. Monte seu pedido abaixo e finalize direto no WhatsApp — sem complicação.</p>
+    <div class="hero-ctas">
+      <a href="#cardapio" class="btn-primary">Ver cardápio</a>
+      <a href="#unidades" class="btn-ghost">Nossas unidades</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="ring spin"></div>
+    <div class="ring small"></div>
+    <div class="hero-badge"><strong>26 sabores</strong>de bolo produzidos diariamente</div>
+  </div>
+</section>
+
+<section id="cardapio">
+  <div class="section-inner">
+    <div class="section-head">
+      <p class="eyebrow">Produção diária</p>
+      <h2>Escolha seus sabores</h2>
+      <p>Toque em “+” para adicionar cada sabor à sua sacola. Você pode misturar quantos sabores quiser.</p>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-target="grp-tradicionais">Tradicionais</button>
+      <button class="tab" data-target="grp-recheados">Recheados &amp; especiais</button>
+      <button class="tab" data-target="grp-frutas">Sabores de fruta</button>
+      <button class="tab" data-target="grp-fofos">Fofos &amp; docinhos</button>
+    </div>
+
+    <div class="note-card">
+      <div class="divider-ring ring"></div>
+      <p><strong>Sobre os preços:</strong> os valores variam por tamanho e quantidade de sabores no mesmo bolo. Depois de montar sua sacola, você envia pelo WhatsApp e a gente confirma o valor certinho com você — rapidinho.</p>
+    </div>
+
+    <div class="menu-group" id="grp-tradicionais">
+      <div class="menu-group-title">
+        <div class="divider-ring ring"></div>
+        <h3>Tradicionais</h3>
+        <span class="count">8 sabores</span>
+      </div>
+      <div class="grid" data-items='["Bolo mole","Chocolate","Mesclado","Queijo","Milho","Cenoura","Macaxeira","Batata"]'></div>
+    </div>
+
+    <div class="menu-group" id="grp-recheados">
+      <div class="menu-group-title">
+        <div class="divider-ring ring"></div>
+        <h3>Recheados &amp; especiais</h3>
+        <span class="count">9 sabores</span>
+      </div>
+      <div class="grid" data-items='["Prestígio","Goiaba c/ queijo","Doce de leite","Ninho","Cenoura c/ chocolate","Nata goiaba","Formigueiro","Paçoquita","Bolo pudim"]'></div>
+    </div>
+
+    <div class="menu-group" id="grp-frutas">
+      <div class="menu-group-title">
+        <div class="divider-ring ring"></div>
+        <h3>Sabores de fruta</h3>
+        <span class="count">5 sabores</span>
+      </div>
+      <div class="grid" data-items='["Laranja","Limão","Banana","Maracujá","Abacaxi"]'></div>
+    </div>
+
+    <div class="menu-group" id="grp-fofos">
+      <div class="menu-group-title">
+        <div class="divider-ring ring"></div>
+        <h3>Fofos &amp; docinhos</h3>
+        <span class="count">4 opções</span>
+      </div>
+      <div class="grid" data-items='["Fofo c/ gotas de chocolate","Fofo de coco","Cocada","Churros"]'></div>
+    </div>
+
+    <div class="note-card" style="border-style:solid;">
+      <div class="divider-ring ring"></div>
+      <p><strong>Também fazemos bolo com cobertura</strong> — perfeito para aniversário e festas. Adicione essa opção na sua mensagem do WhatsApp e a gente te ajuda a montar.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="unidades">
+  <div class="section-inner about-grid">
+    <div class="about-copy">
+      <p class="eyebrow">Onde nos encontrar</p>
+      <h2>Três unidades, sempre pertinho de você</h2>
+      <p>Todos os pedidos são para retirada no balcão. Escolha a unidade mais perto de você na hora de fechar o pedido pelo WhatsApp.</p>
+      <div class="hours">
+        <div class="hours-row"><span>Segunda a sexta</span><strong>07:30 – 18:00</strong></div>
+        <div class="hours-row"><span>Sábado</span><strong>07:00 – 17:00</strong></div>
+        <div class="hours-row"><span>Domingo</span><strong>Fechado</strong></div>
+      </div>
+    </div>
+    <div class="locations">
+      <div class="location-card">
+        <div class="pin">1</div>
+        <div><strong>Parque São José</strong><span>Rua Cônego de Castro, 3980</span></div>
+      </div>
+      <div class="location-card">
+        <div class="pin">2</div>
+        <div><strong>Vila Peri</strong><span>Rua Dom Henrique, 412</span></div>
+      </div>
+      <div class="location-card">
+        <div class="pin">3</div>
+        <div><strong>Bom Sucesso</strong><span>Av. Augusto dos Anjos, 1478</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="insta-strip">
+  <h2>Acompanhe o dia a dia da boleria</h2>
+  <p>Fotos novas, sabores do dia e sorteios direto no Instagram.</p>
+  <a class="insta-link" href="https://instagram.com/bole.riadocedelicia" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="2"/>
+      <circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>
+    </svg>
+    @bole.riadocedelicia
+  </a>
+</div>
+
+<footer>
+  <div class="logo"><div class="ring" style="width:26px;height:26px;"></div> Doce Delícia</div>
+  <p>Boleria Doce Delícia · Fortaleza, CE</p>
+  <p style="margin-top:6px;opacity:.75;">WhatsApp (85) 99732-9360 · @bole.riadocedelicia</p>
+</footer>
+
+<!-- Cart Drawer -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Sacola de pedido">
+  <div class="drawer-head">
+    <h3>Sua sacola</h3>
+    <button class="close-btn" id="closeCart" aria-label="Fechar">✕</button>
+  </div>
+  <div class="drawer-body" id="drawerBody">
+    <div class="empty-cart">Sua sacola está vazia.<br>Escolha seus sabores no cardápio 🍰</div>
+  </div>
+  <div class="drawer-foot">
+    <textarea id="obs" placeholder="Alguma observação? (ex: bolo com cobertura, unidade preferida, data de retirada)"></textarea>
+    <button class="send-btn" id="sendBtn" disabled>📲 Enviar pedido no WhatsApp</button>
+    <p class="hint">O valor final é confirmado com a equipe pelo WhatsApp.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const WHATSAPP_NUMBER = "5585997329360";
+  const STORAGE_KEY = "doceDeliciaCart";
+
+  let cart = {};
+  try{
+    cart = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  }catch(e){ cart = {}; }
+
+  // Build item cards from data-items
+  document.querySelectorAll(".grid").forEach(grid => {
+    const items = JSON.parse(grid.getAttribute("data-items"));
+    items.forEach(name => {
+      const card = document.createElement("div");
+      card.className = "item";
+      card.innerHTML = `
+        <div>
+          <div class="item-name">${name}</div>
+          <div class="item-tag">Bolo do dia</div>
+        </div>
+        <div class="stepper">
+          <button class="minus" aria-label="Remover ${name}">−</button>
+          <span class="qty">0</span>
+          <button class="plus" aria-label="Adicionar ${name}">+</button>
+        </div>
+      `;
+      grid.appendChild(card);
+
+      const qtyEl = card.querySelector(".qty");
+      const sync = () => { qtyEl.textContent = cart[name] || 0; };
+      sync();
+
+      card.querySelector(".plus").addEventListener("click", () => {
+        cart[name] = (cart[name] || 0) + 1;
+        save(); sync(); renderDrawer(); toast(`${name} adicionado`);
+      });
+      card.querySelector(".minus").addEventListener("click", () => {
+        if(!cart[name]) return;
+        cart[name] = cart[name] - 1;
+        if(cart[name] <= 0) delete cart[name];
+        save(); sync(); renderDrawer();
+      });
+    });
+  });
+
+  function save(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    updateCount();
+  }
+
+  function updateCount(){
+    const total = Object.values(cart).reduce((a,b)=>a+b,0);
+    document.getElementById("cartCount").textContent = total;
+  }
+
+  function renderDrawer(){
+    const body = document.getElementById("drawerBody");
+    const entries = Object.entries(cart);
+    if(entries.length === 0){
+      body.innerHTML = `<div class="empty-cart">Sua sacola está vazia.<br>Escolha seus sabores no cardápio 🍰</div>`;
+      document.getElementById("sendBtn").disabled = true;
+      return;
+    }
+    document.getElementById("sendBtn").disabled = false;
+    body.innerHTML = entries.map(([name, qty]) => `
+      <div class="cart-line" data-name="${name}">
+        <div>
+          <div class="name">${name}</div>
+          <button class="remove">remover</button>
+        </div>
+        <div class="stepper">
+          <button class="d-minus">−</button>
+          <span class="qty">${qty}</span>
+          <button class="d-plus">+</button>
+        </div>
+      </div>
+    `).join("");
+
+    body.querySelectorAll(".cart-line").forEach(line => {
+      const name = line.getAttribute("data-name");
+      line.querySelector(".d-plus").addEventListener("click", () => {
+        cart[name]++; save(); renderDrawer(); syncCardQty(name);
+      });
+      line.querySelector(".d-minus").addEventListener("click", () => {
+        cart[name]--; if(cart[name]<=0) delete cart[name];
+        save(); renderDrawer(); syncCardQty(name);
+      });
+      line.querySelector(".remove").addEventListener("click", () => {
+        delete cart[name]; save(); renderDrawer(); syncCardQty(name);
+      });
+    });
+  }
+
+  function syncCardQty(name){
+    document.querySelectorAll(".item").forEach(card => {
+      if(card.querySelector(".item-name").textContent === name){
+        card.querySelector(".qty").textContent = cart[name] || 0;
+      }
+    });
+  }
+
+  function toast(msg){
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+  }
+
+  // Drawer open/close
+  const drawer = document.getElementById("drawer");
+  const overlay = document.getElementById("overlay");
+  function openDrawer(){ drawer.classList.add("open"); overlay.classList.add("open"); renderDrawer(); }
+  function closeDrawer(){ drawer.classList.remove("open"); overlay.classList.remove("open"); }
+  document.getElementById("openCart").addEventListener("click", openDrawer);
+  document.getElementById("closeCart").addEventListener("click", closeDrawer);
+  overlay.addEventListener("click", closeDrawer);
+
+  // Tabs -> scroll to group
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const target = document.getElementById(tab.getAttribute("data-target"));
+      if(target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  // Send to WhatsApp
+  document.getElementById("sendBtn").addEventListener("click", () => {
+    const entries = Object.entries(cart);
+    if(entries.length === 0) return;
+    let msg = "Olá! Vim pelo site e gostaria de fazer um pedido na Doce Delícia 🍰%0A%0A";
+    entries.forEach(([name, qty]) => {
+      msg += `• ${qty}x ${name}%0A`;
+    });
+    const obs = document.getElementById("obs").value.trim();
+    if(obs){
+      msg += `%0AObservação: ${encodeURIComponent(obs)}%0A`;
+    }
+    msg += "%0APor favor, me confirmem o valor e a disponibilidade. Obrigado(a)!";
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  });
+
+  updateCount();
+})();
+</script>
+
+</body>
+</html>
