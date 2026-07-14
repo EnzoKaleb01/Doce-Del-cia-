@@ -51,27 +51,50 @@
     color:var(--cereja-dark);
   }
 
-  /* ---------- Bundt-ring motif (signature element) ---------- */
+  /* ---------- Bundt-cake motif (signature element) ---------- */
   .ring{
     border-radius:50%;
     background:
-      repeating-conic-gradient(from 0deg,
-        var(--crosta) 0deg 14deg,
-        #d99225 14deg 20deg);
+      radial-gradient(circle at 34% 28%, rgba(255,255,255,.4), transparent 42%),
+      repeating-conic-gradient(from -22deg,
+        #f4c774 0deg 4deg,
+        #e8a63b 4deg 34deg,
+        #ad6f1e 34deg 41deg,
+        #f4c774 41deg 45deg),
+      radial-gradient(circle at 50% 50%, #f0b054, #c9862c 88%);
+    background-blend-mode: normal, normal, multiply;
     position:relative;
-    box-shadow: inset 0 0 0 14% var(--farinha), var(--shadow);
+    box-shadow: var(--shadow);
+    filter: drop-shadow(0 10px 14px rgba(62,38,24,.28));
+  }
+  .ring::before{
+    content:"";
+    position:absolute; inset:0;
+    border-radius:50%;
+    background: repeating-conic-gradient(from 8deg, rgba(255,255,255,.22) 0deg 1.4deg, transparent 1.4deg 45deg);
+    mix-blend-mode: soft-light;
+    pointer-events:none;
   }
   .ring::after{
     content:"";
     position:absolute;
-    inset:38%;
+    inset:37%;
     border-radius:50%;
-    background:var(--farinha);
-    box-shadow: inset 0 6px 14px rgba(62,38,24,0.25);
+    background:
+      radial-gradient(circle at 42% 38%, #6b4322, #3e2618 75%);
+    box-shadow:
+      inset 0 6px 12px rgba(0,0,0,0.45),
+      0 1px 0 rgba(255,255,255,0.15);
   }
-  .ring.spin{ animation: spin 34s linear infinite; }
+  .ring.spin{
+    transform: perspective(700px) rotateX(56deg) rotate(0deg);
+    animation: spin-cake 16s linear infinite;
+  }
   @media (prefers-reduced-motion: reduce){ .ring.spin{ animation:none; } }
-  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes spin-cake{
+    from{ transform: perspective(700px) rotateX(56deg) rotate(0deg); }
+    to{ transform: perspective(700px) rotateX(56deg) rotate(360deg); }
+  }
 
   .divider-ring{
     width:34px;height:34px;
@@ -151,13 +174,81 @@
     position:relative; display:flex; align-items:center; justify-content:center;
     aspect-ratio:1/1;
   }
-  .hero-visual .ring{ width:78%; height:78%; }
-  .hero-visual .ring.small{
-    position:absolute; width:32%; height:32%;
-    top:6%; right:2%;
-    background: repeating-conic-gradient(from 20deg, var(--cereja) 0deg 16deg, var(--cereja-dark) 16deg 24deg);
+
+  /* ---------- Real cake illustration (signature element) ---------- */
+  .cake-showcase{
+    display:flex; flex-direction:column; align-items:center; gap:18px;
+    width:100%;
   }
-  .hero-visual .ring.small::after{ inset:34%; }
+  .cake-stage{
+    width:86%; max-width:320px;
+    perspective:1100px;
+  }
+  svg.cake{
+    width:100%; height:auto; overflow:visible;
+    transform-origin:50% 84%;
+    animation: turntable 8s cubic-bezier(.45,0,.55,1) infinite alternate;
+    filter: drop-shadow(0 20px 18px rgba(62,38,24,.32));
+  }
+  @keyframes turntable{
+    0%{   transform: perspective(1100px) rotateY(-28deg) rotateX(3deg) translateY(0); }
+    50%{  transform: perspective(1100px) rotateY(0deg)   rotateX(5deg) translateY(-4px); }
+    100%{ transform: perspective(1100px) rotateY(28deg)  rotateX(3deg) translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    svg.cake{ animation:none; }
+  }
+
+  .cake-plate{ fill:#fff; }
+  .cake-plate-rim{ fill:none; stroke:#eadfc9; stroke-width:1.5; }
+  .cake-plate-shadow{ fill:rgba(62,38,24,.22); }
+  .cake-side{ fill:url(#sideGrad); transition:fill 1s ease; }
+  .cake-gloss{ fill:#fff; opacity:.16; }
+  .cake-top{ fill:url(#topGrad); transition:fill 1s ease; }
+  .cake-top-rim{ fill:none; stroke:rgba(0,0,0,.12); stroke-width:1.2; }
+  .cake-drip{ fill:var(--c-drip); opacity:var(--c-drip-op,1); transition:fill 1s ease, opacity 1s ease; }
+  .cake-topping{ fill:var(--c-topping); transition:fill 1s ease; }
+  .cake-topping-stem{ stroke:#5c8a4a; stroke-width:2; fill:none; opacity:.85; }
+  .cake-crumb{ fill:#fff; opacity:var(--c-crumb-op,.22); transition:opacity 1s ease; }
+  .cake-pearl{ fill:var(--c-top); transition:fill 1s ease; }
+
+  svg.cake[data-flavor="chocolate"]{
+    --c-side:#6b4226; --c-side-l:#8a5a35; --c-side-d:#432712;
+    --c-top:#5a3420; --c-top-l:#83583a;
+    --c-drip:#2c1a0c; --c-topping:#c0392b;
+    --c-drip-op:1; --c-crumb-op:.15;
+  }
+  svg.cake[data-flavor="mole"]{
+    --c-side:#ecb75d; --c-side-l:#f8d99a; --c-side-d:#cc9740;
+    --c-top:#f6d78f; --c-top-l:#fdecc4;
+    --c-drip:#e6b45c; --c-topping:#fbeecb;
+    --c-drip-op:.35; --c-crumb-op:.2;
+  }
+  svg.cake[data-flavor="cenoura"]{
+    --c-side:#e8a63b; --c-side-l:#f6c874; --c-side-d:#c4831f;
+    --c-top:#5a3420; --c-top-l:#83583a;
+    --c-drip:#2c1a0c; --c-topping:#8a5a2b;
+    --c-drip-op:1; --c-crumb-op:.18;
+  }
+  svg.cake[data-flavor="ninho"]{
+    --c-side:#f6ecd9; --c-side-l:#fffaf0; --c-side-d:#e3d2ac;
+    --c-top:#fffaf0; --c-top-l:#ffffff;
+    --c-drip:#f3e6cf; --c-topping:#ffffff;
+    --c-drip-op:.5; --c-crumb-op:.65;
+  }
+
+  #sideGrad stop:nth-child(1){ stop-color:var(--c-side-l); transition:stop-color 1s ease; }
+  #sideGrad stop:nth-child(2){ stop-color:var(--c-side); transition:stop-color 1s ease; }
+  #sideGrad stop:nth-child(3){ stop-color:var(--c-side-d); transition:stop-color 1s ease; }
+  #topGrad stop:nth-child(1){ stop-color:var(--c-top-l); transition:stop-color 1s ease; }
+  #topGrad stop:nth-child(2){ stop-color:var(--c-top); transition:stop-color 1s ease; }
+
+  .flavor-pill{
+    background:#fff; border:1px solid var(--line); color:var(--cacau);
+    font-weight:700; font-size:.86rem; padding:9px 18px; border-radius:999px;
+    box-shadow:var(--shadow); transition:opacity .3s ease;
+  }
+
   .hero-badge{
     position:absolute; bottom:2%; left:0%;
     background:#fff; border-radius:16px; padding:12px 16px;
@@ -387,8 +478,49 @@
     </div>
   </div>
   <div class="hero-visual">
-    <div class="ring spin"></div>
-    <div class="ring small"></div>
+    <div class="cake-showcase">
+      <div class="cake-stage">
+        <svg class="cake" id="heroCake" data-flavor="chocolate" viewBox="0 0 220 210" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sideGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"></stop>
+              <stop offset="55%"></stop>
+              <stop offset="100%"></stop>
+            </linearGradient>
+            <radialGradient id="topGrad" cx="35%" cy="28%" r="80%">
+              <stop offset="0%"></stop>
+              <stop offset="100%"></stop>
+            </radialGradient>
+          </defs>
+          <ellipse class="cake-plate-shadow" cx="110" cy="193" rx="68" ry="8"></ellipse>
+          <ellipse class="cake-plate" cx="110" cy="183" rx="82" ry="12"></ellipse>
+          <ellipse class="cake-plate-rim" cx="110" cy="183" rx="82" ry="12"></ellipse>
+          <rect class="cake-side" x="55" y="88" width="110" height="80" rx="18"></rect>
+          <ellipse class="cake-gloss" cx="80" cy="120" rx="14" ry="34"></ellipse>
+          <ellipse class="cake-top" cx="110" cy="88" rx="55" ry="18"></ellipse>
+          <ellipse class="cake-top-rim" cx="110" cy="88" rx="55" ry="18"></ellipse>
+          <path class="cake-drip" d="M76,98 C73,110 71,120 77,123 C83,120 81,108 79,98 Z"></path>
+          <path class="cake-drip" d="M95,102 C92,116 90,129 96,132 C102,129 100,114 98,102 Z"></path>
+          <path class="cake-drip" d="M117,103 C114,119 112,132 118,135 C124,132 122,116 120,103 Z"></path>
+          <path class="cake-drip" d="M138,100 C135,113 133,125 139,128 C145,125 143,111 141,100 Z"></path>
+          <path class="cake-drip" d="M154,95 C151,105 149,115 155,118 C161,115 159,103 157,95 Z"></path>
+          <circle class="cake-pearl" cx="63" cy="99" r="4"></circle>
+          <circle class="cake-pearl" cx="80" cy="103" r="4.3"></circle>
+          <circle class="cake-pearl" cx="98" cy="105" r="4.3"></circle>
+          <circle class="cake-pearl" cx="122" cy="105" r="4.3"></circle>
+          <circle class="cake-pearl" cx="140" cy="103" r="4.3"></circle>
+          <circle class="cake-pearl" cx="157" cy="99" r="4"></circle>
+          <circle class="cake-crumb" cx="94" cy="84" r="2.6"></circle>
+          <circle class="cake-crumb" cx="112" cy="79" r="2.2"></circle>
+          <circle class="cake-crumb" cx="128" cy="86" r="2.8"></circle>
+          <circle class="cake-crumb" cx="104" cy="90" r="2"></circle>
+          <circle class="cake-crumb" cx="122" cy="92" r="1.8"></circle>
+          <path class="cake-topping-stem" d="M110,74 Q113,68 110,63"></path>
+          <circle class="cake-topping" cx="110" cy="78" r="7"></circle>
+        </svg>
+      </div>
+      <div class="flavor-pill" id="flavorPill">🍫 Chocolate</div>
+    </div>
     <div class="hero-badge"><strong>26 sabores</strong>de bolo produzidos diariamente</div>
   </div>
 </section>
@@ -669,6 +801,33 @@
   });
 
   updateCount();
+
+  // Cake flavor carousel
+  const cakeFlavors = [
+    { key: "chocolate", label: "🍫 Chocolate" },
+    { key: "mole",      label: "🌾 Bolo mole" },
+    { key: "cenoura",   label: "🥕 Cenoura com chocolate" },
+    { key: "ninho",     label: "🥥 Ninho com coco" }
+  ];
+  const heroCake = document.getElementById("heroCake");
+  const flavorPill = document.getElementById("flavorPill");
+  if(heroCake && flavorPill){
+    let cakeIndex = 0;
+    const showFlavor = (i) => {
+      const f = cakeFlavors[i];
+      heroCake.setAttribute("data-flavor", f.key);
+      flavorPill.style.opacity = "0";
+      setTimeout(() => {
+        flavorPill.textContent = f.label;
+        flavorPill.style.opacity = "1";
+      }, 250);
+    };
+    showFlavor(cakeIndex);
+    setInterval(() => {
+      cakeIndex = (cakeIndex + 1) % cakeFlavors.length;
+      showFlavor(cakeIndex);
+    }, 3500);
+  }
 })();
 </script>
 
